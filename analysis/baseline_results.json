@@ -1,0 +1,56 @@
+{
+  "environment": {
+    "python": "3.12.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "numpy": "2.5.5",
+    "measured_at": "2026-12-01 10:36:57"
+  },
+  "retrieval": {
+    "chunk_count": 49980,
+    "dimensions": 1024,
+    "build_seconds": 27.1,
+    "dense_unfiltered": {
+      "repeats": 30,
+      "mean_ms": 18.61,
+      "median_ms": 16.93,
+      "p95_ms": 29.5,
+      "min_ms": 15.35
+    },
+    "dense_with_folder_filter": {
+      "repeats": 30,
+      "mean_ms": 210.12,
+      "median_ms": 212.44,
+      "p95_ms": 251.1,
+      "min_ms": 154.51
+    },
+    "  of_which_fetch_chunk_ids_for_folder": {
+      "repeats": 30,
+      "mean_ms": 96.07,
+      "median_ms": 85.43,
+      "p95_ms": 110.99,
+      "min_ms": 79.48
+    },
+    "keyword_bm25": {
+      "repeats": 30,
+      "mean_ms": 875.3,
+      "median_ms": 803.42,
+      "p95_ms": 1220.7,
+      "min_ms": 754.41
+    },
+    "keyword_bm25_with_folder": {
+      "repeats": 30,
+      "mean_ms": 706.31,
+      "median_ms": 698.26,
+      "p95_ms": 769.75,
+      "min_ms": 599.51
+    }
+  },
+  "status_endpoint": {
+    "status_seconds": 10.42,
+    "overview_seconds_while_status_running": 10.11,
+    "overview_seconds_idle": 1.35,
+    "mocked_cli_delay_seconds_per_backend": 2.0,
+    "backend_count": 4
+  }
+}
