@@ -2,7 +2,7 @@
 
 Proyek ini dikembangkan dari [Exim RAG oleh Alfa Yohannis](https://github.com/alfa-yohannis/exim). Baseline UAS menggunakan [commit `ad4e4ee`](https://github.com/alfa-yohannis/exim/commit/ad4e4eef9caaa5ebdd3b572d69d48a555cc0a83d).
 
-Kontribusi UAS RipkiHensem meliputi antarmuka Mandarin sederhana, ikon bendera Tiongkok, pemisahan katalog bahasa, serta pengujian kelengkapan terjemahan dan pergantian bahasa. Antarmuka Mandarin memiliki 268 entri. Saat antarmuka Mandarin aktif, jawaban AI bahasa Indonesia tetap dapat digunakan.
+Kontribusi UAS RipkiHensem meliputi antarmuka Mandarin sederhana, ikon bendera Tiongkok, pemisahan katalog bahasa, serta pengujian kelengkapan terjemahan dan pergantian bahasa. Antarmuka Mandarin memiliki 272 entri. Pilihan Mandarin juga mengatur bahasa jawaban AI, pesan saat pencarian tidak menemukan hasil, dan status proses. Jawaban AI berbasis dokumen memerlukan indeks dan backend model yang aktif.
 
 Jalankan `node --test tests/test_locales.cjs` dari folder proyek untuk memeriksa fitur bahasa.
 
@@ -173,7 +173,7 @@ Yang sudah disiapkan di aplikasi:
    (`Vietnam\Cong Bao`) bisa menyusul.
 4. Prompt penjawab di `app/rag.py` mengenal kedua negara, memisahkan
    ketentuan negara asal dan tujuan, dan menulis jawaban dalam bahasa
-   antarmuka: Bahasa Indonesia, English, atau Tiếng Việt.
+   antarmuka: Bahasa Indonesia, English, Tiếng Việt, atau Mandarin sederhana.
 5. Crawler mendapat tiga kemampuan untuk situs Vietnam: nomor halaman di path
    (`page_url_template`, `…/trang-{number}.htm`), saringan judul pada daftar
    sebelum halaman diambil (`link_text_pattern`), dan unduhan yang menamai

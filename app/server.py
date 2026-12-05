@@ -66,7 +66,7 @@ class AskPayload(BaseModel):
     #: Conversation to continue. Omitted for a one-off question that is not saved.
     session_id: str | None = Field(default=None, max_length=64)
     #: Interface language, which the answer is written in.
-    language: Literal["id", "en", "vi"] = "id"
+    language: Literal["id", "en", "vi", "zh"] = "id"
 
 
 class SessionCreatePayload(BaseModel):

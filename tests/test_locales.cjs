@@ -55,12 +55,13 @@ test('every locale translates the same keys and preserves interpolation placehol
   }
 });
 
-test('Mandarin renders translated labels and retains a supported answer language', () => {
+test('Mandarin renders translated labels and sends the Mandarin answer language', () => {
   const { evaluate, document, buttons } = loadInterface('zh-CN');
   evaluate('interfaceLanguage.apply(); interfaceLanguage.renderSwitchers();');
   assert.equal(document.documentElement.lang, 'zh-Hans');
   assert.equal(evaluate('interfaceLanguage.locale'), 'zh-CN');
-  assert.equal(evaluate('interfaceLanguage.answerLanguage'), 'id');
+  assert.equal(evaluate('interfaceLanguage.answerLanguage'), 'zh');
+  assert.equal(evaluate("t('app.backendUnavailable')"), '模型暂时不可用。');
   assert.equal(evaluate("t('landing.signIn')"), '登录');
   assert.equal(evaluate("t('app.send')"), '发送');
   assert.equal(evaluate("t('landing.daysAgo', { days: 3 })"), '3 天前');

@@ -180,6 +180,7 @@ class TestPromptBuilder:
             ("id", "Bahasa Indonesia", "Jawab dalam Bahasa Indonesia."),
             ("en", "bahasa Inggris (English)", "Answer in English."),
             ("vi", "bahasa Vietnam (Tiếng Việt)", "Trả lời bằng tiếng Việt."),
+            ("zh", "bahasa Mandarin aksara sederhana (简体中文)", "请用自然、易懂的简体中文回答。"),
         ],
     )
     def test_answer_language_follows_the_interface(self, isolated_settings, language, named, instruction):
@@ -374,7 +375,11 @@ class TestGroundingBehaviour:
 
     @pytest.mark.parametrize(
         ("language", "phrase"),
-        [("en", "not found in the indexed documents"), ("vi", "Không tìm thấy thông tin")],
+        [
+            ("en", "not found in the indexed documents"),
+            ("vi", "Không tìm thấy thông tin"),
+            ("zh", "在已建立索引的文档中没有找到相关信息。"),
+        ],
     )
     def test_not_found_message_follows_the_language(self, isolated_settings, language, phrase):
         engine = RagEngine(

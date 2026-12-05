@@ -10,8 +10,8 @@ strict about grounding. Trade rules are enforced at the border, so an answer
 that quietly invents a regulation number is worse than no answer at all — the
 model is instructed to say when the corpus does not contain something, and to
 quote identifiers verbatim rather than paraphrase them. The answer itself is
-written in the language the interface is set to: Indonesian, English, or
-Vietnamese.
+written in the language the interface is set to: Indonesian, English,
+Vietnamese, or Simplified Chinese.
 """
 
 from __future__ import annotations
@@ -111,6 +111,7 @@ class PromptBuilder:
         "id": ("Bahasa Indonesia", "Jawab dalam Bahasa Indonesia."),
         "en": ("bahasa Inggris (English)", "Answer in English."),
         "vi": ("bahasa Vietnam (Tiếng Việt)", "Trả lời bằng tiếng Việt."),
+        "zh": ("bahasa Mandarin aksara sederhana (简体中文)", "请用自然、易懂的简体中文回答。"),
     }
 
     SYSTEM_PROMPT = (
@@ -189,6 +190,13 @@ class PromptBuilder:
             "\"Quy định của\".\n"
             "- Đảm bảo quá trình lập chỉ mục đã chạy xong."
         ),
+        "zh": (
+            "在已建立索引的文档中没有找到相关信息。\n\n"
+            "你可以试试：\n"
+            "- 检查拼写，或者换个关键词，例如 PIB、PEB、HS、KITE 或 TPB。\n"
+            "- 如果想查另一个国家的规定，请先选择对应的国家。\n"
+            "- 确认文档已添加，而且索引已经建立完成。"
+        ),
     }
 
     #: Stream messages the interface shows while it waits, by language.
@@ -197,21 +205,25 @@ class PromptBuilder:
             "id": "Menyiapkan pencarian di aturan {country}...",
             "en": "Preparing the search in {country}'s rules...",
             "vi": "Đang chuẩn bị tìm trong quy định của {country}...",
+            "zh": "正在准备查询{country}的规定……",
         },
         "composing": {
             "id": "Menyusun jawaban dengan {backend} ({model})...",
             "en": "Writing the answer with {backend} ({model})...",
             "vi": "Đang soạn câu trả lời bằng {backend} ({model})...",
+            "zh": "正在使用 {backend}（{model}）生成回答……",
         },
         "search_failed": {
             "id": "Pencarian gagal: {error}",
             "en": "Search failed: {error}",
             "vi": "Tìm kiếm thất bại: {error}",
+            "zh": "搜索失败，请稍后重试。技术详情请查看服务日志。",
         },
         "model_failed": {
             "id": "Model bahasa gagal ({backend}): {error}",
             "en": "The language model failed ({backend}): {error}",
             "vi": "Mô hình ngôn ngữ gặp lỗi ({backend}): {error}",
+            "zh": "语言模型（{backend}）未能生成回答。请检查模型是否可用后再试。",
         },
     }
 
@@ -238,7 +250,7 @@ class PromptBuilder:
         return self.STATUS_MESSAGES[name][self.supported_language(language)].format(**values)
 
     #: Country names that differ from the corpus folder name, by language.
-    COUNTRY_NAMES = {"Vietnam": {"vi": "Việt Nam"}}
+    COUNTRY_NAMES = {"Indonesia": {"zh": "印度尼西亚"}, "Vietnam": {"vi": "Việt Nam", "zh": "越南"}}
 
     def country_name(self, country: str, language: str = "id") -> str:
         """Return the corpus folder ``country`` as a reader of ``language`` writes it."""

@@ -22,7 +22,8 @@ TEST_GUEST_PASSWORD = "sandi-uji-aliran"
 def scripted_stream_answer(engine: RagEngine, request: QuestionRequest) -> Iterator[StreamEvent]:
     """Stands in for ``RagEngine.stream_answer``: a fixed four-event answer."""
     yield StreamEvent("sources", {"citations": []})
-    yield StreamEvent("token", {"text": "Jawaban untuk: "})
+    prefix = "回答：" if request.language == "zh" else "Jawaban untuk: "
+    yield StreamEvent("token", {"text": prefix})
     yield StreamEvent("token", {"text": request.question})
     yield StreamEvent("done", {"elapsed_seconds": 0.01})
 
@@ -89,6 +90,11 @@ class TestAskStream:
         frames = ask(client)[1:]
         assert [frame["id"] for frame in frames] == ["1", "2", "3", "4"]
         assert [frame["event"] for frame in frames] == ["sources", "token", "token", "done"]
+
+    def test_asking_in_mandarin_preserves_the_requested_language(self, client):
+        response = client.post("/api/ask", json={"question": "需要哪些单证？", "language": "zh"})
+        assert response.status_code == 200
+        assert "回答：" in response.text
 
     def test_asking_requires_signing_in(self, signed_out_client):
         response = signed_out_client.post("/api/ask", json={"question": "Apa itu EWMP?"})

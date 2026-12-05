@@ -1087,10 +1087,17 @@ class StatusPanel {
       ? `<span class="privacy-note local">${escaper.escape(t('app.privacyLocal'))}</span>`
       : `<span class="privacy-note remote">${escaper.escape(t('app.privacyRemote'))}</span>`;
 
+    const availability = t(backend.is_available ? 'app.backendReady' : 'app.backendUnavailable');
+    const diagnostics = backend.detail
+      ? `<details class="backend-detail"><summary>${escaper.escape(t('app.backendDetails'))}</summary>` +
+        `${escaper.escape(backend.detail)}</details>`
+      : '';
+
     detailElement.innerHTML =
       `<span class="indicator ${indicatorClass}"></span>` +
       `<strong>${escaper.escape(backend.model_name)}</strong>` +
-      `<br><span class="backend-detail">${escaper.escape(backend.detail)}</span><br>` +
+      `<br><span class="backend-detail">${escaper.escape(availability)}</span><br>` +
+      diagnostics +
       privacyNote;
   }
 }
