@@ -2,9 +2,24 @@
 
 Proyek ini dikembangkan dari [Exim RAG oleh Alfa Yohannis](https://github.com/alfa-yohannis/exim). Baseline UAS menggunakan [commit `ad4e4ee`](https://github.com/alfa-yohannis/exim/commit/ad4e4eef9caaa5ebdd3b572d69d48a555cc0a83d).
 
-Kontribusi UAS RipkiHensem meliputi antarmuka Mandarin sederhana, ikon bendera Tiongkok, pemisahan katalog bahasa, serta pengujian kelengkapan terjemahan dan pergantian bahasa. Antarmuka Mandarin memiliki 272 entri. Pilihan Mandarin juga mengatur bahasa jawaban AI, pesan saat pencarian tidak menemukan hasil, dan status proses. Jawaban AI berbasis dokumen memerlukan indeks dan backend model yang aktif.
+Kontribusi UAS RipkiHensem meliputi antarmuka Mandarin sederhana, pemisahan katalog bahasa, serta penambahan pilihan aturan Tiongkok dengan sumber yang bisa ditelusuri. Pilihan Mandarin mengatur bahasa jawaban AI, pesan saat pencarian tidak menemukan hasil, dan status proses. Jawaban AI berbasis dokumen memerlukan indeks dan backend model yang aktif.
 
 Jalankan `node --test tests/test_locales.cjs` dari folder proyek untuk memeriksa fitur bahasa.
+
+### Demo filter tiga negara
+
+Dropdown **Aturan negara** diisi dari dokumen yang berhasil diindeks. Folder `demo-corpus` memuat enam ringkasan untuk Indonesia, Vietnam, dan Tiongkok. Setiap ringkasan menyertakan tautan ke sumber resmi. Cakupan demo terbatas pada topik yang tercantum di dalam enam berkas tersebut.
+
+Untuk memakai korpus dan indeks demo terpisah di Windows, jalankan di PowerShell setelah menyiapkan dependensi Exim dan backend model.
+
+```powershell
+$env:SOURCE_DIR = Join-Path $PWD 'demo-corpus'
+$env:DATA_DIR = Join-Path $PWD 'data/demo-countries'
+.\.venv\Scripts\python.exe main.py ingest
+.\run.ps1
+```
+
+Indeks demo tersimpan terpisah dari indeks utama. Jika BGE-M3 sudah disimpan di drive lain, isi `EMBED_MODEL` dengan jalur folder model tersebut sebelum menjalankan kedua perintah.
 
 ---
 

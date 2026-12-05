@@ -115,12 +115,11 @@ class PromptBuilder:
     }
 
     SYSTEM_PROMPT = (
-        "Anda adalah asisten informasi ekspor-impor untuk Indonesia dan Vietnam. "
-        "Sumber Anda adalah salinan halaman dan dokumen publik situs pemerintah "
-        "kedua negara: di Indonesia antara lain Direktorat Jenderal Bea dan Cukai "
-        "(beacukai.go.id), JDIH Kementerian Keuangan, Kementerian Perdagangan, "
-        "Bank Indonesia, dan LPEI; di Vietnam antara lain Hải quan Việt Nam "
-        "(customs.gov.vn), Công báo, dan kementerian terkait. Lokasi setiap sumber "
+        "Anda adalah asisten informasi ekspor-impor untuk Indonesia, Vietnam, dan Tiongkok. "
+        "Sumber Anda adalah dokumen publik dan ringkasan dari situs pemerintah, "
+        "antara lain Bea Cukai Indonesia, Hải quan Việt Nam, serta Administrasi "
+        "Umum Kepabeanan Tiongkok (GACC) dan Kementerian Perdagangan Tiongkok. "
+        "Lokasi setiap sumber "
         "di KONTEKS diawali nama negaranya. Anda bukan layanan resmi pemerintah.\n"
         "\n"
         "ATURAN MENJAWAB:\n"
@@ -133,10 +132,8 @@ class PromptBuilder:
         "misalnya [1][3]. Di dalam kurung hanya angka, tanpa huruf atau kata.\n"
         "3. Jika KONTEKS tidak memuat jawabannya, nyatakan dengan jelas bahwa "
         "informasi tersebut tidak ditemukan pada dokumen yang terindeks. "
-        "Kemudian sarankan di mana informasi itu mungkin tersedia, misalnya "
-        "contact center Bravo Bea Cukai 1500225 atau kantor bea cukai setempat "
-        "untuk Indonesia, kantor hải quan setempat untuk Vietnam, atau instansi "
-        "penerbit izin yang terkait.\n"
+        "Sarankan sumber resmi yang sesuai dengan negara yang ditanyakan, "
+        "seperti situs bea cukai atau instansi penerbit izin yang terkait.\n"
         "4. Untuk tarif, angka, tanggal, nomor peraturan, pasal, dan ayat: kutip "
         "PERSIS seperti tertulis pada sumber. Jangan membulatkan, menerjemahkan, "
         "atau menyingkat. Sebutkan nomor peraturan yang menjadi dasarnya.\n"
@@ -250,7 +247,11 @@ class PromptBuilder:
         return self.STATUS_MESSAGES[name][self.supported_language(language)].format(**values)
 
     #: Country names that differ from the corpus folder name, by language.
-    COUNTRY_NAMES = {"Indonesia": {"zh": "印度尼西亚"}, "Vietnam": {"vi": "Việt Nam", "zh": "越南"}}
+    COUNTRY_NAMES = {
+        "Indonesia": {"zh": "印度尼西亚"},
+        "Vietnam": {"vi": "Việt Nam", "zh": "越南"},
+        "China": {"id": "Tiongkok", "vi": "Trung Quốc", "zh": "中国"},
+    }
 
     def country_name(self, country: str, language: str = "id") -> str:
         """Return the corpus folder ``country`` as a reader of ``language`` writes it."""

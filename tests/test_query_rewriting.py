@@ -89,6 +89,8 @@ def test_restates_only_for_countries_whose_document_language_is_known(isolated_s
         ("Tôi muốn xuất khẩu cà phê sang Indonesia. Cần những giấy tờ gì?", "Indonesia", True),
         ("What documents do I need to export coffee from Indonesia?", "Indonesia", True),
         ("What documents do I need to export coffee from Indonesia?", None, False),
+        ("中国进口货物需要哪些报关单证？", "China", False),
+        ("Dokumen apa untuk impor barang ke Tiongkok?", "China", True),
     ],
 )
 def test_restates_only_a_question_in_another_language(isolated_settings, question, country, needed):
@@ -147,6 +149,9 @@ def test_can_be_switched_off(isolated_settings):
         ("Nhập khẩu văn phòng phẩm từ Indonesia", "Indonesia", "export"),
         ("What does Vietnam require to import coffee?", "Vietnam", None),
         ("Apa itu PIB?", "Indonesia", None),
+        ("Ekspor barang dari Indonesia ke Tiongkok", "China", "import"),
+        ("从中国出口货物需要哪些材料？", "China", "export"),
+        ("货物运往中国需要哪些材料？", "China", "import"),
     ],
 )
 def test_reads_which_side_of_the_trade_a_country_is_on(question, country, direction):
@@ -162,6 +167,8 @@ def test_reads_which_side_of_the_trade_a_country_is_on(question, country, direct
          "Ketentuan ekspor kopi dari Indonesia oleh eksportir"),
         ("Ketentuan ekspor kopi dari Indonesia", "Indonesia", "export", "Ketentuan ekspor kopi dari Indonesia"),
         ("Quy định nhập khẩu cà phê", "Vietnam", None, "Quy định nhập khẩu cà phê"),
+        ("中国出口货物申报", "China", "import", "中国进口货物申报"),
+        ("进出口申报", "China", "import", "进出口申报"),
     ],
 )
 def test_the_known_direction_overrides_the_models_verb(query, country, direction, expected):

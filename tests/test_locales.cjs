@@ -64,6 +64,8 @@ test('Mandarin renders translated labels and sends the Mandarin answer language'
   assert.equal(evaluate("t('app.backendUnavailable')"), '模型暂时不可用。');
   assert.equal(evaluate("t('landing.signIn')"), '登录');
   assert.equal(evaluate("t('app.send')"), '发送');
+  assert.equal(evaluate("interfaceLanguage.countryName('China')"), '中国');
+  assert.match(evaluate("flagImage('China')"), /#de2910/);
   assert.equal(evaluate("t('landing.daysAgo', { days: 3 })"), '3 天前');
   assert.equal(buttons.length, 4);
   const mandarin = buttons.find(({ title }) => title === '简体中文');

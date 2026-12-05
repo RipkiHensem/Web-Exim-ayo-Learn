@@ -5,14 +5,14 @@ const INTERFACE_LANGUAGES = [
   { code: 'id', name: 'Bahasa Indonesia', label: 'ID', locale: 'id-ID', flag: 'Indonesia', answerLanguage: 'id' },
   { code: 'en', name: 'English', label: 'EN', locale: 'en-GB', flag: 'United Kingdom', answerLanguage: 'en' },
   { code: 'vi', name: 'Tiếng Việt', label: 'VI', locale: 'vi-VN', flag: 'Vietnam', answerLanguage: 'vi' },
-  { code: 'zh', name: '简体中文', label: '中文', locale: 'zh-CN', languageTag: 'zh-Hans', flag: 'Mandarin', answerLanguage: 'zh' },
+  { code: 'zh', name: '简体中文', label: '中文', locale: 'zh-CN', languageTag: 'zh-Hans', flag: 'China', answerLanguage: 'zh' },
 ];
 
 const INTERFACE_TEXTS = {
   /* ------------------------------------------------------------ Indonesia */
   id: {
     'page.title': 'Custom-Local AI: Asisten Ekspor Impor',
-    'page.description': 'Tanya jawab atas informasi publik ekspor-impor Indonesia dan Vietnam — prosedur kepabeanan, larangan dan pembatasan, tarif, dan fasilitas — dengan sitasi ke sumbernya di setiap jawaban.',
+    'page.description': 'Tanya jawab atas informasi publik ekspor-impor Indonesia, Vietnam, dan Tiongkok — prosedur kepabeanan, larangan dan pembatasan, tarif, dan fasilitas — dengan sitasi ke sumbernya di setiap jawaban.',
     'brand.descriptor': 'Asisten Ekspor Impor',
     'brand.home': 'Custom-Local AI: Asisten Ekspor Impor, beranda',
     'language.label': 'Bahasa antarmuka',
@@ -25,11 +25,11 @@ const INTERFACE_TEXTS = {
     'landing.nav.security': 'Keamanan',
     'landing.signIn': 'Masuk',
     'landing.openApp': 'Buka Aplikasi →',
-    'landing.eyebrow': 'Studi Kasus · Ekspor Impor · Indonesia & Vietnam',
+    'landing.eyebrow': 'Studi Kasus · Ekspor Impor · Indonesia, Vietnam & Tiongkok',
     'landing.promo': 'Butuh AI lokal yang disesuaikan untuk organisasi Anda?',
     'landing.promoCta': 'Coba demo ini …',
     'landing.heroTitle': 'Menjawab pertanyaan ekspor-impor, <span class="gradient-text">lengkap dengan dasar hukumnya.</span>',
-    'landing.heroLede': 'Tanyakan aturan ekspor-impor Indonesia dan Vietnam: dokumen pabean, larangan dan pembatasan, tarif, fasilitas, hingga surat keterangan asal. Sistem menelusuri salinan situs resmi kedua negara, lalu menjawab dengan sitasi yang bisa langsung Anda periksa, dalam Bahasa Indonesia, English, Tiếng Việt, atau 简体中文. Demo independen, bukan layanan resmi pemerintah.',
+    'landing.heroLede': 'Tanyakan aturan ekspor-impor Indonesia, Vietnam, dan Tiongkok: dokumen pabean, larangan dan pembatasan, tarif, fasilitas, hingga surat keterangan asal. Sistem menelusuri salinan situs resmi negara yang dipilih, lalu menjawab dengan sitasi yang bisa langsung Anda periksa, dalam Bahasa Indonesia, English, Tiếng Việt, atau 简体中文. Demo independen, bukan layanan resmi pemerintah.',
     'landing.signInNow': 'Masuk sekarang',
     'landing.seeHow': 'Lihat cara kerjanya',
     'landing.stat.documents': 'Dokumen',
@@ -66,7 +66,7 @@ const INTERFACE_TEXTS = {
     'landing.demoAnswer': 'Impor untuk dipakai adalah impor dengan tujuan untuk dipakai atau dimiliki/dikuasai oleh orang yang berdomisili di Indonesia, diatur dalam <strong>PMK-190/PMK.04/2022</strong> dan <strong>PER-02/BC/2023</strong><span class="chip">1</span>. Barangnya dikeluarkan dengan <strong>PIB</strong> untuk setiap dokumen kontrak pengangkutan; importir membuat PIB berdasarkan Dokumen Pelengkap Pabean dan menghitung sendiri bea masuk, cukai, dan/atau PDRI yang terutang<span class="chip">2</span>.',
     'landing.demoCaption': 'Ilustrasi. Setiap angka dalam lingkaran menaut ke halaman atau peraturan sumbernya.',
     'landing.ctaTitle': 'AI lokal, disesuaikan untuk organisasi Anda.',
-    'landing.ctaLede': 'Demo ini mengelola informasi publik ekspor-impor dari situs pemerintah Indonesia dan Vietnam, lalu merangkumnya dengan AI. Sistem serupa dapat disiapkan untuk dokumen organisasi Anda sendiri.',
+    'landing.ctaLede': 'Demo ini mengelola informasi publik ekspor-impor dari situs pemerintah Indonesia, Vietnam, dan Tiongkok, lalu merangkumnya dengan AI. Sistem serupa dapat disiapkan untuk dokumen organisasi Anda sendiri.',
     'landing.ctaPoint1': '<strong>Dokumen menumpuk?</strong> Tanyakan saja dalam bahasa <span class="keep-together">sehari-hari</span>; AI yang mencari dan merangkumnya.',
     'landing.ctaPoint2': '<strong>Data tetap di kantor.</strong> AI berjalan di komputer Anda sendiri, tanpa mengirim dokumen ke internet.',
     'landing.ctaPoint3': '<strong>Cukup satu komputer.</strong> Tidak perlu server besar atau langganan layanan awan.',
@@ -125,8 +125,10 @@ const INTERFACE_TEXTS = {
 
     'country.Indonesia': 'Indonesia',
     'country.Vietnam': 'Vietnam',
+    'country.China': 'Tiongkok',
+    'app.noIndexedCountries': 'Belum ada negara di indeks',
 
-    'app.subtitle': 'Studi kasus: informasi publik ekspor-impor Indonesia dan Vietnam',
+    'app.subtitle': 'Studi kasus: informasi publik ekspor-impor Indonesia, Vietnam, dan Tiongkok',
     'app.closeSidebar': 'Tutup panel samping',
     'app.hideSidebar': 'Sembunyikan panel samping',
     'app.showSidebar': 'Tampilkan panel samping',
@@ -291,7 +293,7 @@ const INTERFACE_TEXTS = {
   /* -------------------------------------------------------------- English */
   en: {
     'page.title': 'Custom-Local AI: Export-Import Assistant',
-    'page.description': 'Questions and answers on public export-import information from Indonesia and Vietnam — customs procedures, prohibitions and restrictions, tariffs, and facilities — with every answer citing its sources.',
+    'page.description': 'Questions and answers on public export-import information from Indonesia, Vietnam, and China — customs procedures, prohibitions and restrictions, tariffs, and facilities — with every answer citing its sources.',
     'brand.descriptor': 'Export-Import Assistant',
     'brand.home': 'Custom-Local AI: Export-Import Assistant, home',
     'language.label': 'Interface language',
@@ -304,11 +306,11 @@ const INTERFACE_TEXTS = {
     'landing.nav.security': 'Security',
     'landing.signIn': 'Sign in',
     'landing.openApp': 'Open the App →',
-    'landing.eyebrow': 'Case Study · Export & Import · Indonesia & Vietnam',
+    'landing.eyebrow': 'Case Study · Export & Import · Indonesia, Vietnam & China',
     'landing.promo': 'Need a local AI tailored to your organisation?',
     'landing.promoCta': 'Try this demo …',
     'landing.heroTitle': 'Answers to export-import questions, <span class="gradient-text">backed by their legal basis.</span>',
-    'landing.heroLede': 'Ask about the export and import rules of Indonesia and Vietnam: customs documents, prohibitions and restrictions, tariffs, facilities, and certificates of origin. The system searches copies of both countries’ official websites and answers with citations you can check right away, in Bahasa Indonesia, English, Tiếng Việt, or Simplified Chinese. An independent demo, not an official government service.',
+    'landing.heroLede': 'Ask about the export and import rules of Indonesia, Vietnam, and China: customs documents, prohibitions and restrictions, tariffs, facilities, and certificates of origin. The system searches copies of official websites of the selected country and answers with citations you can check right away, in Bahasa Indonesia, English, Tiếng Việt, or Simplified Chinese. An independent demo, not an official government service.',
     'landing.signInNow': 'Sign in now',
     'landing.seeHow': 'See how it works',
     'landing.stat.documents': 'Documents',
@@ -345,7 +347,7 @@ const INTERFACE_TEXTS = {
     'landing.demoAnswer': 'Import for domestic use means importing goods to be used or owned by a person domiciled in Indonesia, governed by <strong>PMK-190/PMK.04/2022</strong> and <strong>PER-02/BC/2023</strong><span class="chip">1</span>. The goods are released with an import declaration (<strong>PIB</strong>) for each transport document; the importer prepares it from the supporting customs documents and calculates the import duty, excise, and import taxes owed<span class="chip">2</span>.',
     'landing.demoCaption': 'Illustration. Each circled number links to its source page or regulation.',
     'landing.ctaTitle': 'A local AI, tailored to your organisation.',
-    'landing.ctaLede': 'This demo manages public export-import information from the government websites of Indonesia and Vietnam and summarises it with AI. A similar system can be set up for your own organisation’s documents.',
+    'landing.ctaLede': 'This demo manages public export-import information from the government websites of Indonesia, Vietnam, and China and summarises it with AI. A similar system can be set up for your own organisation’s documents.',
     'landing.ctaPoint1': '<strong>Too many documents?</strong> Just ask in <span class="keep-together">everyday language</span>; the AI finds and summarises the answer.',
     'landing.ctaPoint2': '<strong>Your data stays in the office.</strong> The AI runs on your own computer, without sending documents to the internet.',
     'landing.ctaPoint3': '<strong>One computer is enough.</strong> No big servers or cloud subscriptions needed.',
@@ -404,8 +406,10 @@ const INTERFACE_TEXTS = {
 
     'country.Indonesia': 'Indonesia',
     'country.Vietnam': 'Vietnam',
+    'country.China': 'China',
+    'app.noIndexedCountries': 'No countries indexed yet',
 
-    'app.subtitle': 'Case study: public export-import information from Indonesia and Vietnam',
+    'app.subtitle': 'Case study: public export-import information from Indonesia, Vietnam, and China',
     'app.closeSidebar': 'Close the side panel',
     'app.hideSidebar': 'Hide the side panel',
     'app.showSidebar': 'Show the side panel',
@@ -570,7 +574,7 @@ const INTERFACE_TEXTS = {
   /* ----------------------------------------------------------- Tiếng Việt */
   vi: {
     'page.title': 'Custom-Local AI: Trợ lý Xuất nhập khẩu',
-    'page.description': 'Hỏi đáp về thông tin xuất nhập khẩu công khai của Indonesia và Việt Nam — thủ tục hải quan, cấm và hạn chế, thuế quan, ưu đãi — mỗi câu trả lời đều trích dẫn nguồn.',
+    'page.description': 'Hỏi đáp về thông tin xuất nhập khẩu công khai của Indonesia, Việt Nam và Trung Quốc — thủ tục hải quan, cấm và hạn chế, thuế quan, ưu đãi — mỗi câu trả lời đều trích dẫn nguồn.',
     'brand.descriptor': 'Trợ lý Xuất nhập khẩu',
     'brand.home': 'Custom-Local AI: Trợ lý Xuất nhập khẩu, trang chủ',
     'language.label': 'Ngôn ngữ giao diện',
@@ -583,11 +587,11 @@ const INTERFACE_TEXTS = {
     'landing.nav.security': 'Bảo mật',
     'landing.signIn': 'Đăng nhập',
     'landing.openApp': 'Mở ứng dụng →',
-    'landing.eyebrow': 'Nghiên cứu điển hình · Xuất nhập khẩu · Indonesia & Việt Nam',
+    'landing.eyebrow': 'Nghiên cứu điển hình · Xuất nhập khẩu · Indonesia, Việt Nam và Trung Quốc',
     'landing.promo': 'Bạn cần một AI cục bộ được thiết kế riêng cho tổ chức của mình?',
     'landing.promoCta': 'Dùng thử bản demo …',
     'landing.heroTitle': 'Trả lời câu hỏi xuất nhập khẩu, <span class="gradient-text">kèm căn cứ pháp lý.</span>',
-    'landing.heroLede': 'Hãy hỏi về quy định xuất nhập khẩu của Indonesia và Việt Nam: chứng từ hải quan, hàng cấm và hạn chế, thuế quan, ưu đãi và giấy chứng nhận xuất xứ. Hệ thống tra cứu bản sao các trang web chính thức của hai nước và trả lời kèm trích dẫn để bạn kiểm tra ngay, bằng Bahasa Indonesia, English, Tiếng Việt hoặc tiếng Trung giản thể. Đây là bản demo độc lập, không phải dịch vụ chính thức của chính phủ.',
+    'landing.heroLede': 'Hãy hỏi về quy định xuất nhập khẩu của Indonesia, Việt Nam và Trung Quốc: chứng từ hải quan, hàng cấm và hạn chế, thuế quan, ưu đãi và giấy chứng nhận xuất xứ. Hệ thống tra cứu bản sao các các trang web chính thức của quốc gia được chọn và trả lời kèm trích dẫn để bạn kiểm tra ngay, bằng Bahasa Indonesia, English, Tiếng Việt hoặc tiếng Trung giản thể. Đây là bản demo độc lập, không phải dịch vụ chính thức của chính phủ.',
     'landing.signInNow': 'Đăng nhập ngay',
     'landing.seeHow': 'Xem cách hoạt động',
     'landing.stat.documents': 'Tài liệu',
@@ -624,7 +628,7 @@ const INTERFACE_TEXTS = {
     'landing.demoAnswer': 'Nhập khẩu để sử dụng là việc nhập khẩu hàng hóa để sử dụng hoặc sở hữu bởi người cư trú tại Indonesia, được quy định trong <strong>PMK-190/PMK.04/2022</strong> và <strong>PER-02/BC/2023</strong><span class="chip">1</span>. Hàng hóa được thông quan bằng tờ khai nhập khẩu (<strong>PIB</strong>) cho mỗi chứng từ vận tải; nhà nhập khẩu lập tờ khai dựa trên chứng từ hải quan kèm theo và tự tính thuế nhập khẩu, thuế tiêu thụ đặc biệt và các khoản thuế nhập khẩu khác phải nộp<span class="chip">2</span>.',
     'landing.demoCaption': 'Minh họa. Mỗi số trong vòng tròn liên kết đến trang hoặc văn bản nguồn.',
     'landing.ctaTitle': 'AI cục bộ, được thiết kế riêng cho tổ chức của bạn.',
-    'landing.ctaLede': 'Bản demo này quản lý thông tin xuất nhập khẩu công khai từ các trang web chính phủ của Indonesia và Việt Nam, rồi tóm tắt bằng AI. Một hệ thống tương tự có thể được thiết lập cho tài liệu của chính tổ chức bạn.',
+    'landing.ctaLede': 'Bản demo này quản lý thông tin xuất nhập khẩu công khai từ các trang web chính phủ của Indonesia, Việt Nam và Trung Quốc, rồi tóm tắt bằng AI. Một hệ thống tương tự có thể được thiết lập cho tài liệu của chính tổ chức bạn.',
     'landing.ctaPoint1': '<strong>Quá nhiều tài liệu?</strong> Chỉ cần hỏi bằng <span class="keep-together">ngôn ngữ hằng ngày</span>; AI sẽ tìm và tóm tắt câu trả lời.',
     'landing.ctaPoint2': '<strong>Dữ liệu ở lại văn phòng.</strong> AI chạy trên máy tính của bạn, không gửi tài liệu lên internet.',
     'landing.ctaPoint3': '<strong>Chỉ cần một máy tính.</strong> Không cần máy chủ lớn hay thuê bao dịch vụ đám mây.',
@@ -683,8 +687,10 @@ const INTERFACE_TEXTS = {
 
     'country.Indonesia': 'Indonesia',
     'country.Vietnam': 'Việt Nam',
+    'country.China': 'Trung Quốc',
+    'app.noIndexedCountries': 'Chưa có quốc gia nào được lập chỉ mục',
 
-    'app.subtitle': 'Nghiên cứu điển hình: thông tin xuất nhập khẩu công khai của Indonesia và Việt Nam',
+    'app.subtitle': 'Nghiên cứu điển hình: thông tin xuất nhập khẩu công khai của Indonesia, Việt Nam và Trung Quốc',
     'app.closeSidebar': 'Đóng bảng bên',
     'app.hideSidebar': 'Ẩn bảng bên',
     'app.showSidebar': 'Hiện bảng bên',
@@ -848,7 +854,7 @@ const INTERFACE_TEXTS = {
   /* ------------------------------------------------------------ 简体中文 */
   zh: {
     'page.title': "Custom-Local AI：进出口助手",
-    'page.description': "查询印度尼西亚和越南公开的进出口信息，包括报关流程、禁限规定、关税和便利措施。每条回答都附有来源。",
+    'page.description': "查询印度尼西亚、越南和中国公开的进出口信息，包括报关流程、禁限规定、关税和便利措施。每条回答都附有来源。",
     'brand.descriptor': "进出口助手",
     'brand.home': "Custom-Local AI：进出口助手首页",
     'language.label': "界面语言",
@@ -860,11 +866,11 @@ const INTERFACE_TEXTS = {
     'landing.nav.security': "安全",
     'landing.signIn': "登录",
     'landing.openApp': "打开应用 →",
-    'landing.eyebrow': "案例演示 · 进出口 · 印度尼西亚和越南",
+    'landing.eyebrow': "案例演示 · 进出口 · 印度尼西亚、越南和中国",
     'landing.promo': "想为你的机构部署一套本地 AI 吗？",
     'landing.promoCta': "试试这个演示…",
     'landing.heroTitle': "进出口问题，<span class=\"gradient-text\">有据可查。</span>",
-    'landing.heroLede': "你可以查询印度尼西亚和越南的进出口规定，包括报关单证、禁限规定、关税、便利措施和原产地证书。系统会从两国政府网站的存档中查找资料，并在回答中附上可核对的出处。选择中文后，系统会用简体中文回答。本演示由独立团队制作，不是政府官方服务。",
+    'landing.heroLede': "你可以查询印度尼西亚、越南和中国的进出口规定，包括报关单证、禁限规定、关税、便利措施和原产地证书。系统会从所选国家政府网站的存档中查找资料，并在回答中附上可核对的出处。选择中文后，系统会用简体中文回答。本演示由独立团队制作，不是政府官方服务。",
     'landing.signInNow': "立即登录",
     'landing.seeHow': "看看怎么用",
     'landing.stat.documents': "文档",
@@ -901,7 +907,7 @@ const INTERFACE_TEXTS = {
     'landing.demoAnswer': "供国内使用的进口，是指将货物进口到印度尼西亚，供在当地居住的人使用或持有。相关规定见 <strong>PMK-190/PMK.04/2022</strong> 和 <strong>PER-02/BC/2023</strong><span class=\"chip\">1</span>。放行时，每份运输单证都要对应一份进口申报单（<strong>PIB</strong>）。进口商根据随附的报关文件填写申报单，并计算应缴的进口关税、消费税和进口环节税<span class=\"chip\">2</span>。",
     'landing.demoCaption': "示意图。每个圆圈里的数字都对应一页资料或一项法规。",
     'landing.ctaTitle': "适合你的机构的本地 AI",
-    'landing.ctaLede': "这个演示系统整理来自印度尼西亚和越南政府网站的公开进出口信息，再用 AI 生成摘要。同样的方法也可以用来查阅你所在机构的文档。",
+    'landing.ctaLede': "这个演示系统整理来自印度尼西亚、越南和中国政府网站的公开进出口信息，再用 AI 生成摘要。同样的方法也可以用来查阅你所在机构的文档。",
     'landing.ctaPoint1': "<strong>文档太多？</strong> 用<span class=\"keep-together\">平时说话的方式</span>提问，AI 会帮你查找和总结资料。",
     'landing.ctaPoint2': "<strong>数据留在你的办公室。</strong> 本地 AI 在你自己的电脑上运行，文档无需上传到互联网。",
     'landing.ctaPoint3': "<strong>一台电脑就够了。</strong> 无需大型服务器或云服务订阅。",
@@ -959,7 +965,9 @@ const INTERFACE_TEXTS = {
     'landing.footerNote': "进出口案例演示，非政府官方服务",
     'country.Indonesia': "印度尼西亚",
     'country.Vietnam': "越南",
-    'app.subtitle': "案例演示：印度尼西亚和越南公开的进出口信息",
+    'country.China': "中国",
+    'app.noIndexedCountries': "还没有国家资料建立索引",
+    'app.subtitle': "案例演示：印度尼西亚、越南和中国公开的进出口信息",
     'app.closeSidebar': "关闭侧栏",
     'app.hideSidebar': "隐藏侧栏",
     'app.showSidebar': "显示侧栏",
@@ -1128,7 +1136,7 @@ const INTERFACE_TEXTS = {
  * as two plain letters. Each fills whatever box it is put in, cropped to fit.
  */
 const FLAGS = {
-  Mandarin:
+  China:
     '<svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice">' +
     '<rect width="30" height="20" fill="#de2910"/>' +
     '<path fill="#ffde00" d="' +

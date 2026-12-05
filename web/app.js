@@ -2146,9 +2146,10 @@ class CountryPicker {
   render() {
     const options = [...this.select.options];
     const chosen = options.find((option) => option.value === this.select.value);
+    this.button.disabled = !chosen;
     this.button.innerHTML = chosen
       ? `${this.#entry(chosen)}<span class="country-caret" aria-hidden="true">▾</span>`
-      : '';
+      : this.escaper.escape(t('app.noIndexedCountries'));
     this.list.innerHTML = options
       .map((option) =>
         `<li role="option" tabindex="-1" data-value="${this.escaper.escape(option.value)}"` +
@@ -2478,7 +2479,7 @@ class Application {
   static COUNTRY_KEY = 'exim-rag.country';
 
   /** The country each interface language's readers most likely ask about. */
-  static COUNTRY_OF_LANGUAGE = { id: 'Indonesia', vi: 'Vietnam' };
+  static COUNTRY_OF_LANGUAGE = { id: 'Indonesia', vi: 'Vietnam', zh: 'China' };
 
   /**
    * Fills "Aturan negara" with the countries in the index.

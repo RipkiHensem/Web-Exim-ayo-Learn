@@ -29,12 +29,14 @@ LOGGER = logging.getLogger(__name__)
 DOCUMENT_LANGUAGES = {
     "Indonesia": "Indonesian (Bahasa Indonesia)",
     "Vietnam": "Vietnamese (tiếng Việt)",
+    "China": "Simplified Chinese (简体中文)",
 }
 
 #: How each country is written in the three interface languages.
 COUNTRY_NAME_PATTERNS = {
     "Indonesia": r"indonesia",
     "Vietnam": r"vi[eệ]t\s*nam",
+    "China": r"china|tiongkok|cina|中国|中國",
 }
 
 #: Words putting goods on their way to a country, or away from it, in
@@ -47,6 +49,7 @@ _AWAY_WORDS = r"dari|from|out of|từ"
 _TRADE_VERBS = {
     "Indonesia": ("impor", "ekspor"),
     "Vietnam": ("nhập khẩu", "xuất khẩu"),
+    "China": ("进口", "出口"),
 }
 
 #: Letters only Vietnamese writes: the breve, horn and stroke letters, and
@@ -54,6 +57,9 @@ _TRADE_VERBS = {
 _VIETNAMESE_LETTERS = re.compile(
     r"[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịĩọỏốồổỗộớờởỡợụủũứừửữựỳỵỷỹ]", re.IGNORECASE
 )
+
+#: Han characters are a cue for Mandarin among the supported document languages.
+_CHINESE_CHARACTERS = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 
 #: Indonesian function words, common in a question and absent from English
 #: and Vietnamese ones.
@@ -71,10 +77,11 @@ Completion = Callable[[list[dict[str, str]]], str]
 def written_in(question: str) -> str | None:
     """Return the country whose document language ``question`` is written in.
 
-    A rough reading, enough to tell the two document languages apart: any
-    Vietnamese letter means Vietnamese, two Indonesian function words mean
-    Indonesian, and anything else (English, most often) is None.
+    Detect Indonesian, Vietnamese or Mandarin using common words and script.
+    Return None for questions without a cue, such as most English questions.
     """
+    if _CHINESE_CHARACTERS.search(question):
+        return "China"
     if _VIETNAMESE_LETTERS.search(question):
         return "Vietnam"
     words = set(re.findall(r"[a-z]+", question.lower()))
@@ -131,6 +138,8 @@ def keep_direction(query: str, country: str, direction: str | None) -> str:
     def replace(match: re.Match) -> str:
         return right.capitalize() if match.group(0)[0].isupper() else right
 
+    if country == "China":
+        return re.sub(rf"(?<!进){wrong}", right, query)
     query = re.sub(rf"\b{wrong}", replace, query, flags=re.IGNORECASE)
     if country == "Vietnam" and direction == "import":
         # Goods are imported "vào Việt Nam"; "sang" only goes with exports.
@@ -153,6 +162,9 @@ def trade_direction(question: str, country: str) -> str | None:
     text = question.lower()
     toward = re.search(rf"\b(?:{_TOWARD_WORDS})\s+(?:negara\s+|nước\s+)?(?:{name})\b", text)
     away = re.search(rf"\b(?:{_AWAY_WORDS})\s+(?:negara\s+|nước\s+)?(?:{name})\b", text)
+    if country == "China":
+        toward = toward or re.search(r"(?:运往|运到|出口到|出口至|发往|销往)(?:中国|中國)", text)
+        away = away or re.search(r"(?:从|從|自)(?:中国|中國)(?:出口|发出|發出|运出|運出)", text)
     if toward and not away:
         return "import"
     if away and not toward:

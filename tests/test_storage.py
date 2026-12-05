@@ -254,6 +254,14 @@ class TestCatalogueSearching:
             "3. Relevansi Penelitian",
         ]
 
+    def test_folder_without_indexed_passages_is_not_a_search_option(self, catalogue):
+        catalogue.save_document(
+            build_document("China/sample.pdf"), [],
+            section_count=0, character_count=0,
+            scanned_section_count=0, ocr_section_count=0, status="empty",
+        )
+        assert catalogue.list_folders() == []
+
     def test_chunk_ids_can_be_fetched_per_folder(self, populated_catalogue):
         chunk_ids = populated_catalogue.fetch_chunk_ids_for_folder("1. Budaya Mutu")
         assert len(chunk_ids) == 1

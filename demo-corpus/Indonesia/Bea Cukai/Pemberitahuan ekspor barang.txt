@@ -1,0 +1,5 @@
+Alur pemberitahuan ekspor barang — Bea Cukai Kendari
+Sumber: https://kendari.beacukai.go.id/mandatory/ekspor.html
+Ringkasan demo, diperiksa 5 Desember 2026.
+
+Panduan Bea Cukai Kendari menjelaskan bahwa eksportir atau pengurus jasa kepabeanan menyiapkan dokumen, termasuk perizinan yang relevan apabila barang terkena larangan atau pembatasan. Data Pemberitahuan Ekspor Barang (PEB) disampaikan melalui sistem kepabeanan. Alurnya dapat mencakup validasi perizinan melalui INSW, pembayaran pungutan bila diwajibkan, penelitian dokumen, dan pemeriksaan fisik bila ditetapkan. Panduan juga menjelaskan penerbitan Nota Pelayanan Ekspor (NPE) sebagai bagian alur sebelum pemuatan.

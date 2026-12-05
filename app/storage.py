@@ -548,7 +548,8 @@ class DocumentCatalogue:
         """Return the distinct top-level folders present in the index."""
         with self._access_lock:
             rows = self._connection.execute(
-                "SELECT DISTINCT top_level_folder FROM documents ORDER BY top_level_folder"
+                "SELECT DISTINCT top_level_folder FROM documents "
+                "WHERE chunk_count > 0 ORDER BY top_level_folder"
             ).fetchall()
         return [row["top_level_folder"] for row in rows]
 
