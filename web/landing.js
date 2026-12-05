@@ -201,7 +201,7 @@ class OverviewStats {
     document.querySelectorAll('[data-counter]').forEach((element) => {
       this.#countUp(element, Number(overview[element.dataset.counter] ?? 0));
     });
-    document.getElementById('stat-updated').textContent = this.#relativeDate(overview.last_indexed_at);
+    document.getElementById('stat-updated').textContent = this.#formatUpdatedDate(overview.last_indexed_at);
   }
 
   #countUp(element, target) {
@@ -221,14 +221,10 @@ class OverviewStats {
     requestAnimationFrame(step);
   }
 
-  #relativeDate(isoText) {
+  #formatUpdatedDate(isoText) {
     if (!isoText) return t('landing.never');
     const parsed = new Date(isoText);
     if (Number.isNaN(parsed.getTime())) return '–';
-    const days = Math.floor((Date.now() - parsed.getTime()) / 86_400_000);
-    if (days <= 0) return t('landing.today');
-    if (days === 1) return t('landing.yesterday');
-    if (days < 7) return t('landing.daysAgo', { days });
     return parsed.toLocaleDateString(interfaceLanguage.locale, { day: 'numeric', month: 'short', year: 'numeric' });
   }
 }
