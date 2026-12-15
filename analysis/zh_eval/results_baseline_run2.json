@@ -1,0 +1,686 @@
+{
+  "label": "baseline_run2",
+  "measured_at": "2026-12-15 11:27:14",
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0",
+    "sqlite": "3.42.0"
+  },
+  "git": {
+    "branch": "HEAD",
+    "commit": "d6a6fac",
+    "storage_py_modified": false
+  },
+  "corpus": {
+    "documents": 16,
+    "chunks": 16
+  },
+  "repeats_per_question": 50,
+  "index_size": {
+    "fts_index_bytes": 8898,
+    "fts_content_bytes": 5116
+  },
+  "results": {
+    "no_filter": {
+      "mandarin": {
+        "questions": 24,
+        "hit_at_1": 0.083,
+        "hit_at_5": 0.083,
+        "mrr_at_10": 0.083,
+        "zero_result_rate": 0.917,
+        "latency_median_ms": 0.01,
+        "latency_p95_ms": 0.01,
+        "per_question": [
+          {
+            "question": "怎样申请原产地证书？",
+            "language": "zh",
+            "expected": "01-yuanchandi.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "出口到东盟国家想享受协定税率，需要 Form E 吗？",
+            "language": "zh",
+            "expected": "01-yuanchandi.txt",
+            "rank": 1,
+            "results": 1,
+            "top3": [
+              "01-yuanchandi.txt"
+            ]
+          },
+          {
+            "question": "进口货物的关税怎么计算？",
+            "language": "zh",
+            "expected": "02-guanshui.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "最惠国税率和暂定税率有什么区别？",
+            "language": "zh",
+            "expected": "02-guanshui.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "出口以后怎么申请退税？",
+            "language": "zh",
+            "expected": "03-tuishui.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "哪里可以查询出口退税率？",
+            "language": "zh",
+            "expected": "03-tuishui.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "进口水果需要办理检疫许可吗？",
+            "language": "zh",
+            "expected": "04-jianyi.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "木质包装要加施什么标识？",
+            "language": "zh",
+            "expected": "04-jianyi.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "货物放在保税仓库可以暂缓缴税吗？",
+            "language": "zh",
+            "expected": "05-baoshui.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "综合保税区可以开展哪些业务？",
+            "language": "zh",
+            "expected": "05-baoshui.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "跨境电商零售进口的交易限值是多少？",
+            "language": "zh",
+            "expected": "06-kuajing-dianshang.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "跨境电商平台需要向海关传输哪些信息？",
+            "language": "zh",
+            "expected": "06-kuajing-dianshang.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "如何确定商品的 HS 编码？",
+            "language": "zh",
+            "expected": "07-guilei-hs.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "归类有疑问可以申请预裁定吗？",
+            "language": "zh",
+            "expected": "07-guilei-hs.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "限制进口的货物要申领什么证件？",
+            "language": "zh",
+            "expected": "08-xukezheng.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "自动进口许可证明过期了还能通关吗？",
+            "language": "zh",
+            "expected": "08-xukezheng.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "参加国外展览会的展品怎么通关？",
+            "language": "zh",
+            "expected": "09-zanshi-jinchujing.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "ATA 单证册是什么？",
+            "language": "zh",
+            "expected": "09-zanshi-jinchujing.txt",
+            "rank": 1,
+            "results": 1,
+            "top3": [
+              "09-zanshi-jinchujing.txt"
+            ]
+          },
+          {
+            "question": "海关查验时企业需要做什么？",
+            "language": "zh",
+            "expected": "10-chayan-fangxing.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "海关什么时候作出放行决定？",
+            "language": "zh",
+            "expected": "10-chayan-fangxing.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "进出口货物在哪个平台办理申报？",
+            "language": "zh",
+            "expected": "Huowu shenbao guide.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "委托报关企业需要提供授权文件吗？",
+            "language": "zh",
+            "expected": "Huowu shenbao guide.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "收货人可以自己申报还是必须委托？",
+            "language": "zh",
+            "expected": "Customs declaration rules.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "什么情况下可以用纸质方式申报？",
+            "language": "zh",
+            "expected": "Customs declaration rules.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          }
+        ]
+      },
+      "control_id_vi_en": {
+        "questions": 10,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "zero_result_rate": 0.0,
+        "latency_median_ms": 0.032,
+        "latency_p95_ms": 0.055,
+        "per_question": [
+          {
+            "question": "Dokumen apa yang dipakai untuk impor untuk dipakai?",
+            "language": "id",
+            "expected": "Impor untuk dipakai.txt",
+            "rank": 1,
+            "results": 2,
+            "top3": [
+              "Impor untuk dipakai.txt",
+              "Pemberitahuan ekspor barang.txt"
+            ]
+          },
+          {
+            "question": "Apa beda jalur merah dan jalur hijau?",
+            "language": "id",
+            "expected": "Impor untuk dipakai.txt",
+            "rank": 1,
+            "results": 1,
+            "top3": [
+              "Impor untuk dipakai.txt"
+            ]
+          },
+          {
+            "question": "Bagaimana alur pemberitahuan ekspor barang PEB?",
+            "language": "id",
+            "expected": "Pemberitahuan ekspor barang.txt",
+            "rank": 1,
+            "results": 2,
+            "top3": [
+              "Pemberitahuan ekspor barang.txt",
+              "Impor untuk dipakai.txt"
+            ]
+          },
+          {
+            "question": "Kapan Nota Pelayanan Ekspor diterbitkan?",
+            "language": "id",
+            "expected": "Pemberitahuan ekspor barang.txt",
+            "rank": 1,
+            "results": 1,
+            "top3": [
+              "Pemberitahuan ekspor barang.txt"
+            ]
+          },
+          {
+            "question": "Hồ sơ hải quan gồm những chứng từ nào?",
+            "language": "vi",
+            "expected": "Ho so hai quan.txt",
+            "rank": 1,
+            "results": 2,
+            "top3": [
+              "Ho so hai quan.txt",
+              "Danh muc thu tuc xuat nhap khau.txt"
+            ]
+          },
+          {
+            "question": "Có cần nộp hóa đơn thương mại và chứng từ vận tải không?",
+            "language": "vi",
+            "expected": "Ho so hai quan.txt",
+            "rank": 1,
+            "results": 2,
+            "top3": [
+              "Ho so hai quan.txt",
+              "Danh muc thu tuc xuat nhap khau.txt"
+            ]
+          },
+          {
+            "question": "Tra cứu thủ tục xuất khẩu ở đâu?",
+            "language": "vi",
+            "expected": "Danh muc thu tuc xuat nhap khau.txt",
+            "rank": 1,
+            "results": 2,
+            "top3": [
+              "Danh muc thu tuc xuat nhap khau.txt",
+              "Ho so hai quan.txt"
+            ]
+          },
+          {
+            "question": "Thủ tục cho nguyên liệu gia công nằm ở mục nào?",
+            "language": "vi",
+            "expected": "Danh muc thu tuc xuat nhap khau.txt",
+            "rank": 1,
+            "results": 2,
+            "top3": [
+              "Danh muc thu tuc xuat nhap khau.txt",
+              "Ho so hai quan.txt"
+            ]
+          },
+          {
+            "question": "What is the import declaration PIB?",
+            "language": "en",
+            "expected": "Impor untuk dipakai.txt",
+            "rank": 1,
+            "results": 1,
+            "top3": [
+              "Impor untuk dipakai.txt"
+            ]
+          },
+          {
+            "question": "Export notification PEB and NPE process",
+            "language": "en",
+            "expected": "Pemberitahuan ekspor barang.txt",
+            "rank": 1,
+            "results": 1,
+            "top3": [
+              "Pemberitahuan ekspor barang.txt"
+            ]
+          }
+        ]
+      }
+    },
+    "country_filter": {
+      "mandarin": {
+        "questions": 24,
+        "hit_at_1": 0.083,
+        "hit_at_5": 0.083,
+        "mrr_at_10": 0.083,
+        "zero_result_rate": 0.917,
+        "latency_median_ms": 0.01,
+        "latency_p95_ms": 0.01,
+        "per_question": [
+          {
+            "question": "怎样申请原产地证书？",
+            "language": "zh",
+            "expected": "01-yuanchandi.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "出口到东盟国家想享受协定税率，需要 Form E 吗？",
+            "language": "zh",
+            "expected": "01-yuanchandi.txt",
+            "rank": 1,
+            "results": 1,
+            "top3": [
+              "01-yuanchandi.txt"
+            ]
+          },
+          {
+            "question": "进口货物的关税怎么计算？",
+            "language": "zh",
+            "expected": "02-guanshui.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "最惠国税率和暂定税率有什么区别？",
+            "language": "zh",
+            "expected": "02-guanshui.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "出口以后怎么申请退税？",
+            "language": "zh",
+            "expected": "03-tuishui.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "哪里可以查询出口退税率？",
+            "language": "zh",
+            "expected": "03-tuishui.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "进口水果需要办理检疫许可吗？",
+            "language": "zh",
+            "expected": "04-jianyi.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "木质包装要加施什么标识？",
+            "language": "zh",
+            "expected": "04-jianyi.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "货物放在保税仓库可以暂缓缴税吗？",
+            "language": "zh",
+            "expected": "05-baoshui.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "综合保税区可以开展哪些业务？",
+            "language": "zh",
+            "expected": "05-baoshui.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "跨境电商零售进口的交易限值是多少？",
+            "language": "zh",
+            "expected": "06-kuajing-dianshang.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "跨境电商平台需要向海关传输哪些信息？",
+            "language": "zh",
+            "expected": "06-kuajing-dianshang.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "如何确定商品的 HS 编码？",
+            "language": "zh",
+            "expected": "07-guilei-hs.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "归类有疑问可以申请预裁定吗？",
+            "language": "zh",
+            "expected": "07-guilei-hs.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "限制进口的货物要申领什么证件？",
+            "language": "zh",
+            "expected": "08-xukezheng.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "自动进口许可证明过期了还能通关吗？",
+            "language": "zh",
+            "expected": "08-xukezheng.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "参加国外展览会的展品怎么通关？",
+            "language": "zh",
+            "expected": "09-zanshi-jinchujing.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "ATA 单证册是什么？",
+            "language": "zh",
+            "expected": "09-zanshi-jinchujing.txt",
+            "rank": 1,
+            "results": 1,
+            "top3": [
+              "09-zanshi-jinchujing.txt"
+            ]
+          },
+          {
+            "question": "海关查验时企业需要做什么？",
+            "language": "zh",
+            "expected": "10-chayan-fangxing.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "海关什么时候作出放行决定？",
+            "language": "zh",
+            "expected": "10-chayan-fangxing.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "进出口货物在哪个平台办理申报？",
+            "language": "zh",
+            "expected": "Huowu shenbao guide.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "委托报关企业需要提供授权文件吗？",
+            "language": "zh",
+            "expected": "Huowu shenbao guide.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "收货人可以自己申报还是必须委托？",
+            "language": "zh",
+            "expected": "Customs declaration rules.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          },
+          {
+            "question": "什么情况下可以用纸质方式申报？",
+            "language": "zh",
+            "expected": "Customs declaration rules.txt",
+            "rank": null,
+            "results": 0,
+            "top3": []
+          }
+        ]
+      },
+      "control_id_vi_en": {
+        "questions": 10,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "zero_result_rate": 0.0,
+        "latency_median_ms": 0.034,
+        "latency_p95_ms": 0.061,
+        "per_question": [
+          {
+            "question": "Dokumen apa yang dipakai untuk impor untuk dipakai?",
+            "language": "id",
+            "expected": "Impor untuk dipakai.txt",
+            "rank": 1,
+            "results": 2,
+            "top3": [
+              "Impor untuk dipakai.txt",
+              "Pemberitahuan ekspor barang.txt"
+            ]
+          },
+          {
+            "question": "Apa beda jalur merah dan jalur hijau?",
+            "language": "id",
+            "expected": "Impor untuk dipakai.txt",
+            "rank": 1,
+            "results": 1,
+            "top3": [
+              "Impor untuk dipakai.txt"
+            ]
+          },
+          {
+            "question": "Bagaimana alur pemberitahuan ekspor barang PEB?",
+            "language": "id",
+            "expected": "Pemberitahuan ekspor barang.txt",
+            "rank": 1,
+            "results": 2,
+            "top3": [
+              "Pemberitahuan ekspor barang.txt",
+              "Impor untuk dipakai.txt"
+            ]
+          },
+          {
+            "question": "Kapan Nota Pelayanan Ekspor diterbitkan?",
+            "language": "id",
+            "expected": "Pemberitahuan ekspor barang.txt",
+            "rank": 1,
+            "results": 1,
+            "top3": [
+              "Pemberitahuan ekspor barang.txt"
+            ]
+          },
+          {
+            "question": "Hồ sơ hải quan gồm những chứng từ nào?",
+            "language": "vi",
+            "expected": "Ho so hai quan.txt",
+            "rank": 1,
+            "results": 2,
+            "top3": [
+              "Ho so hai quan.txt",
+              "Danh muc thu tuc xuat nhap khau.txt"
+            ]
+          },
+          {
+            "question": "Có cần nộp hóa đơn thương mại và chứng từ vận tải không?",
+            "language": "vi",
+            "expected": "Ho so hai quan.txt",
+            "rank": 1,
+            "results": 2,
+            "top3": [
+              "Ho so hai quan.txt",
+              "Danh muc thu tuc xuat nhap khau.txt"
+            ]
+          },
+          {
+            "question": "Tra cứu thủ tục xuất khẩu ở đâu?",
+            "language": "vi",
+            "expected": "Danh muc thu tuc xuat nhap khau.txt",
+            "rank": 1,
+            "results": 2,
+            "top3": [
+              "Danh muc thu tuc xuat nhap khau.txt",
+              "Ho so hai quan.txt"
+            ]
+          },
+          {
+            "question": "Thủ tục cho nguyên liệu gia công nằm ở mục nào?",
+            "language": "vi",
+            "expected": "Danh muc thu tuc xuat nhap khau.txt",
+            "rank": 1,
+            "results": 2,
+            "top3": [
+              "Danh muc thu tuc xuat nhap khau.txt",
+              "Ho so hai quan.txt"
+            ]
+          },
+          {
+            "question": "What is the import declaration PIB?",
+            "language": "en",
+            "expected": "Impor untuk dipakai.txt",
+            "rank": 1,
+            "results": 1,
+            "top3": [
+              "Impor untuk dipakai.txt"
+            ]
+          },
+          {
+            "question": "Export notification PEB and NPE process",
+            "language": "en",
+            "expected": "Pemberitahuan ekspor barang.txt",
+            "rank": 1,
+            "results": 1,
+            "top3": [
+              "Pemberitahuan ekspor barang.txt"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "code_root": "C:\\Users\\stephanie\\AppData\\Local\\Temp\\claude\\04e6d3baf49fcccf\\d7f37791-e7c8-4111-8288-e554607c28b4\\scratchpad\\wt-baseline",
+  "scale_test": {
+    "chunks": 19985,
+    "indexing_seconds": 0.6,
+    "database_bytes": 21192704,
+    "questions_with_results": 2,
+    "latency_median_ms": 0.01,
+    "latency_p95_ms": 0.01
+  }
+}

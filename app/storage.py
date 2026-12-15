@@ -34,16 +34,71 @@ from .safety import SOURCE_GUARD, SourceTreeGuard
 LOGGER = logging.getLogger(__name__)
 
 
+class HanTextSegmenter:
+    """Splits Chinese (Han) text into overlapping two-character terms.
+
+    FTS5's ``unicode61`` tokenizer separates words on spaces and punctuation.
+    Chinese is written without spaces, so a whole sentence became one token and
+    no question could ever match it: on the Mandarin evaluation set 22 of 24
+    questions returned nothing. Indexing every pair of adjacent characters
+    (``申报材料`` -> ``申报 报材 材料``) and building the query the same way
+    lets two-character words, the most common length in Chinese, match without
+    a dictionary or an extra dependency. Text without Han characters is
+    returned unchanged, so Indonesian, English and Vietnamese are unaffected.
+    """
+
+    #: CJK Unified Ideographs, Extension A, and the compatibility block.
+    _HAN_RUN = re.compile(r"[㐀-䶿一-鿿豈-﫿]+")
+
+    def contains_han(self, text: str) -> bool:
+        """Return True when ``text`` has at least one Han character."""
+        return self._HAN_RUN.search(text) is not None
+
+    def bigrams(self, run: str) -> list[str]:
+        """Return the overlapping pairs of one Han run; a lone character stays."""
+        if len(run) == 1:
+            return [run]
+        return [run[index:index + 2] for index in range(len(run) - 1)]
+
+    def han_terms(self, text: str) -> list[str]:
+        """Return the bigrams of every Han run in ``text``, in order."""
+        terms: list[str] = []
+        for run in self._HAN_RUN.findall(text):
+            terms.extend(self.bigrams(run))
+        return terms
+
+    def without_han(self, text: str) -> str:
+        """Return ``text`` with every Han run replaced by a space."""
+        return self._HAN_RUN.sub(" ", text)
+
+    def segment_for_index(self, text: str) -> str:
+        """Return ``text`` with each Han run rewritten as space-separated bigrams."""
+        if not self.contains_han(text):
+            return text
+        return self._HAN_RUN.sub(lambda match: f" {' '.join(self.bigrams(match.group()))} ", text)
+
+
+HAN_SEGMENTER = HanTextSegmenter()
+
+
 class KeywordQueryBuilder:
     """Converts a natural-language question into a safe FTS5 MATCH expression.
 
     FTS5 treats characters such as ``"``, ``*``, ``(`` and ``-`` as operators, so
     a raw question routinely produces a syntax error. This builder keeps only
     word characters, drops very short and very common Indonesian stop words, and
-    joins the remainder with ``OR`` so partial matches still rank.
+    joins the remainder with ``OR`` so partial matches still rank. Chinese runs
+    become two-character terms, matching how :class:`HanTextSegmenter` indexed
+    them.
     """
 
     _WORD_PATTERN = re.compile(r"[\wÀ-ɏ]+", re.UNICODE)
+
+    #: Question words and fillers that appear in almost every Mandarin question.
+    CHINESE_STOP_TERMS = frozenset({
+        "什么", "怎么", "怎样", "如何", "哪些", "哪里", "哪个", "可以", "需要",
+        "是否", "还是", "有什", "么区", "是什", "么时", "多少",
+    })
 
     #: High-frequency Indonesian and English function words that add no signal.
     STOP_WORDS = frozenset({
@@ -59,12 +114,17 @@ class KeywordQueryBuilder:
 
     def build(self, question: str) -> str:
         """Return an FTS5 expression for ``question``, or "" when unusable."""
-        candidate_words = self._WORD_PATTERN.findall(question.lower())
+        lowered = question.lower()
+        han_terms = HAN_SEGMENTER.han_terms(lowered)
+        candidate_words = self._WORD_PATTERN.findall(HAN_SEGMENTER.without_han(lowered))
         meaningful_words = [
             word
             for word in candidate_words
             if len(word) >= self.MINIMUM_WORD_LENGTH and word not in self.STOP_WORDS
         ]
+        if han_terms:
+            topical_terms = [term for term in han_terms if term not in self.CHINESE_STOP_TERMS]
+            meaningful_words += topical_terms or han_terms
         if not meaningful_words:
             # Every word was filtered out; fall back to the raw words so a
             # question like "apa itu EWMP" still matches on "EWMP".
@@ -85,7 +145,8 @@ class DocumentCatalogue:
     """
 
     #: Schema version, bumped when a migration would be required.
-    SCHEMA_VERSION = 1
+    #: 2: Chinese passages are indexed as bigrams (see :class:`HanTextSegmenter`).
+    SCHEMA_VERSION = 2
 
     _SCHEMA_STATEMENTS = (
         """
@@ -161,11 +222,37 @@ class DocumentCatalogue:
         with self._access_lock:
             for statement in self._SCHEMA_STATEMENTS:
                 self._connection.execute(statement)
+            stored = self._connection.execute(
+                "SELECT value FROM index_metadata WHERE key = 'schema_version'"
+            ).fetchone()
+            if stored is not None and int(stored["value"]) < 2:
+                self._resegment_han_passages()
             self._connection.execute(
                 "INSERT OR REPLACE INTO index_metadata(key, value) VALUES(?, ?)",
                 ("schema_version", str(self.SCHEMA_VERSION)),
             )
             self._connection.commit()
+
+    def _resegment_han_passages(self) -> None:
+        """Re-index Chinese passages stored before bigram segmentation existed.
+
+        Only passages containing Han characters change; an index of Indonesian
+        and Vietnamese documents is read once and left as it is.
+        """
+        rows = self._connection.execute("SELECT chunk_id, text FROM chunks").fetchall()
+        updated = 0
+        for row in rows:
+            if not HAN_SEGMENTER.contains_han(row["text"]):
+                continue
+            self._connection.execute("DELETE FROM chunk_search WHERE rowid = ?", (row["chunk_id"],))
+            self._connection.execute(
+                "INSERT INTO chunk_search(rowid, text) VALUES (?, ?)",
+                (row["chunk_id"], HAN_SEGMENTER.segment_for_index(row["text"])),
+            )
+            updated += 1
+        if updated:
+            self._search_index_changed = True
+            LOGGER.info("Indeks kata kunci diperbarui untuk %d potongan berbahasa Tionghoa.", updated)
 
     def close(self) -> None:
         """Close the underlying connection."""
@@ -327,7 +414,7 @@ class DocumentCatalogue:
                 # rowid is set explicitly so the FTS row and the chunk row share an id.
                 self._connection.execute(
                     "INSERT INTO chunk_search(rowid, text) VALUES (?, ?)",
-                    (chunk_id, chunk.text),
+                    (chunk_id, HAN_SEGMENTER.segment_for_index(chunk.text)),
                 )
             self._connection.commit()
             if chunks:

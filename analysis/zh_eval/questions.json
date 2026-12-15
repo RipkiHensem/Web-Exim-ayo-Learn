@@ -1,0 +1,41 @@
+{
+  "description": "Pertanyaan uji retrieval kata kunci (BM25). 'expected' = nama file dokumen yang seharusnya ditemukan. Pertanyaan ditulis dengan parafrase, bukan disalin dari dokumen.",
+  "mandarin": [
+    {"question": "怎样申请原产地证书？", "expected": "01-yuanchandi.txt"},
+    {"question": "出口到东盟国家想享受协定税率，需要 Form E 吗？", "expected": "01-yuanchandi.txt"},
+    {"question": "进口货物的关税怎么计算？", "expected": "02-guanshui.txt"},
+    {"question": "最惠国税率和暂定税率有什么区别？", "expected": "02-guanshui.txt"},
+    {"question": "出口以后怎么申请退税？", "expected": "03-tuishui.txt"},
+    {"question": "哪里可以查询出口退税率？", "expected": "03-tuishui.txt"},
+    {"question": "进口水果需要办理检疫许可吗？", "expected": "04-jianyi.txt"},
+    {"question": "木质包装要加施什么标识？", "expected": "04-jianyi.txt"},
+    {"question": "货物放在保税仓库可以暂缓缴税吗？", "expected": "05-baoshui.txt"},
+    {"question": "综合保税区可以开展哪些业务？", "expected": "05-baoshui.txt"},
+    {"question": "跨境电商零售进口的交易限值是多少？", "expected": "06-kuajing-dianshang.txt"},
+    {"question": "跨境电商平台需要向海关传输哪些信息？", "expected": "06-kuajing-dianshang.txt"},
+    {"question": "如何确定商品的 HS 编码？", "expected": "07-guilei-hs.txt"},
+    {"question": "归类有疑问可以申请预裁定吗？", "expected": "07-guilei-hs.txt"},
+    {"question": "限制进口的货物要申领什么证件？", "expected": "08-xukezheng.txt"},
+    {"question": "自动进口许可证明过期了还能通关吗？", "expected": "08-xukezheng.txt"},
+    {"question": "参加国外展览会的展品怎么通关？", "expected": "09-zanshi-jinchujing.txt"},
+    {"question": "ATA 单证册是什么？", "expected": "09-zanshi-jinchujing.txt"},
+    {"question": "海关查验时企业需要做什么？", "expected": "10-chayan-fangxing.txt"},
+    {"question": "海关什么时候作出放行决定？", "expected": "10-chayan-fangxing.txt"},
+    {"question": "进出口货物在哪个平台办理申报？", "expected": "Huowu shenbao guide.txt"},
+    {"question": "委托报关企业需要提供授权文件吗？", "expected": "Huowu shenbao guide.txt"},
+    {"question": "收货人可以自己申报还是必须委托？", "expected": "Customs declaration rules.txt"},
+    {"question": "什么情况下可以用纸质方式申报？", "expected": "Customs declaration rules.txt"}
+  ],
+  "control": [
+    {"language": "id", "question": "Dokumen apa yang dipakai untuk impor untuk dipakai?", "expected": "Impor untuk dipakai.txt"},
+    {"language": "id", "question": "Apa beda jalur merah dan jalur hijau?", "expected": "Impor untuk dipakai.txt"},
+    {"language": "id", "question": "Bagaimana alur pemberitahuan ekspor barang PEB?", "expected": "Pemberitahuan ekspor barang.txt"},
+    {"language": "id", "question": "Kapan Nota Pelayanan Ekspor diterbitkan?", "expected": "Pemberitahuan ekspor barang.txt"},
+    {"language": "vi", "question": "Hồ sơ hải quan gồm những chứng từ nào?", "expected": "Ho so hai quan.txt"},
+    {"language": "vi", "question": "Có cần nộp hóa đơn thương mại và chứng từ vận tải không?", "expected": "Ho so hai quan.txt"},
+    {"language": "vi", "question": "Tra cứu thủ tục xuất khẩu ở đâu?", "expected": "Danh muc thu tuc xuat nhap khau.txt"},
+    {"language": "vi", "question": "Thủ tục cho nguyên liệu gia công nằm ở mục nào?", "expected": "Danh muc thu tuc xuat nhap khau.txt"},
+    {"language": "en", "question": "What is the import declaration PIB?", "expected": "Impor untuk dipakai.txt"},
+    {"language": "en", "question": "Export notification PEB and NPE process", "expected": "Pemberitahuan ekspor barang.txt"}
+  ]
+}
