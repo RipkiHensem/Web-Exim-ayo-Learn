@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from app.documents import SourceDocument, TextChunk
-from app.storage import DocumentCatalogue, KeywordQueryBuilder, VectorIndex
+from app.storage import DocumentCatalogue, HanTextSegmenter, KeywordQueryBuilder, VectorIndex
 
 
 @pytest.fixture
@@ -400,3 +400,87 @@ class TestWritingOnlyWhatChanged:
         catalogue.optimise()
         catalogue.optimise()
         assert len([s for s in statements if "optimize" in s]) == 1
+
+
+class TestChineseKeywordSearch:
+    """Chinese is written without spaces, so it is indexed as character pairs."""
+
+    def test_segmenter_turns_a_han_run_into_overlapping_pairs(self):
+        assert HanTextSegmenter().bigrams("申报材料") == ["申报", "报材", "材料"]
+
+    def test_segmenter_keeps_a_lone_character(self):
+        assert HanTextSegmenter().bigrams("税") == ["税"]
+
+    def test_segmenter_leaves_text_without_han_untouched(self):
+        text = "Pemberitahuan Impor Barang (PIB) — hồ sơ hải quan"
+        assert HanTextSegmenter().segment_for_index(text) == text
+
+    def test_segmenter_spaces_han_runs_inside_mixed_text(self):
+        segmented = HanTextSegmenter().segment_for_index("HS编码查询")
+        assert segmented.split() == ["HS", "编码", "码查", "查询"]
+
+    def test_query_builder_emits_pairs_and_drops_question_words(self):
+        expression = KeywordQueryBuilder().build("怎么申请退税？")
+        assert '"申请"' in expression and '"退税"' in expression
+        assert '"怎么"' not in expression
+
+    def test_query_builder_keeps_question_words_when_nothing_else_is_left(self):
+        assert KeywordQueryBuilder().build("什么") == '"什么"'
+
+    def test_query_builder_is_unchanged_for_latin_text(self):
+        expression = KeywordQueryBuilder().build("beban mengajar dosen")
+        assert expression == '"beban" OR "mengajar" OR "dosen"'
+
+    def test_chinese_question_finds_the_chinese_passage(self, catalogue):
+        target = build_document("China/GACC/申报.txt")
+        other = build_document("China/GACC/退税.txt")
+        for document, text in (
+            (target, "进出口货物通常通过海关平台办理申报，并提交报关单和随附单证。"),
+            (other, "企业凭增值税专用发票向税务机关申报出口退税。"),
+        ):
+            catalogue.save_document(
+                document, build_chunks(document.document_id, [text]), section_count=1,
+                character_count=len(text), scanned_section_count=0, ocr_section_count=0,
+                status="indexed",
+            )
+        results = catalogue.search_by_keyword("报关单要提交什么？", limit=5)
+        assert results and results[0].document_id == target.document_id
+
+    def test_stored_passage_text_keeps_its_original_form(self, catalogue):
+        """Only the search index holds the pairs; citations show the real text."""
+        document = build_document("China/a.txt")
+        text = "海关查验与放行"
+        catalogue.save_document(
+            document, build_chunks(document.document_id, [text]), section_count=1,
+            character_count=len(text), scanned_section_count=0, ocr_section_count=0,
+            status="indexed",
+        )
+        assert catalogue.search_by_keyword("查验", limit=1)[0].text == text
+
+    def test_an_older_index_is_resegmented_when_opened(self, isolated_settings, guard):
+        """Passages indexed by schema 1 become searchable without a full re-ingest."""
+        first = DocumentCatalogue(isolated_settings, guard)
+        document = build_document("China/a.txt")
+        text = "原产地证书的申领与使用"
+        [chunk_id] = first.save_document(
+            document, build_chunks(document.document_id, [text]), section_count=1,
+            character_count=len(text), scanned_section_count=0, ocr_section_count=0,
+            status="indexed",
+        )
+        # Simulate an index written before this change: unsegmented text, schema 1.
+        first._connection.execute("DELETE FROM chunk_search WHERE rowid = ?", (chunk_id,))
+        first._connection.execute(
+            "INSERT INTO chunk_search(rowid, text) VALUES (?, ?)", (chunk_id, text)
+        )
+        first._connection.execute(
+            "UPDATE index_metadata SET value = '1' WHERE key = 'schema_version'"
+        )
+        first._connection.commit()
+        assert first.search_by_keyword("原产地证书", limit=1) == []
+        first.close()
+
+        reopened = DocumentCatalogue(isolated_settings, guard)
+        try:
+            assert reopened.search_by_keyword("原产地证书", limit=1)[0].chunk_id == chunk_id
+        finally:
+            reopened.close()
