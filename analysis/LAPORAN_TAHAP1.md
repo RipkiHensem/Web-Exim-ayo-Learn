@@ -402,7 +402,34 @@ Celah pengujian yang penting:
 | Model AI / Ollama / GPU | Tidak terpasang/dipakai di analisis ini. |
 | Website live | Versi bisa berbeda dari lokal (`landing.html` identik; `last-modified` 30 Sep 2026). |
 
-**Hasil pengukuran baseline** (`analysis/baseline_results.json`, Python 3.12, NumPy 2.5.5,
+> **Pembaruan 15 Desember 2026 — baseline UAS dipindah ke branch `uas-mandarin`**
+> (kode teman: EXIM + bahasa Mandarin + demo China, `teman/main` @ `2bbbbc4`).
+> Angka 1 Desember di bawah **tidak dipakai lagi**: diukur ulang pada 15 Desember,
+> kode lama (`sumatif-baseline`) dan kode `uas-mandarin` menghasilkan angka yang hampir
+> sama, dan keduanya 3–8× lebih cepat daripada angka 1 Desember. Penyebabnya kondisi
+> laptop saat itu (pengukuran dilakukan tepat setelah instalasi paket dan test suite),
+> bukan perbedaan kode. Pelajaran: baseline dan versi improved harus diukur di
+> kondisi yang sama, berdekatan waktunya.
+>
+> | Metrik (median, 50k chunk, 30 ulangan) | 1 Des (lama, **dibuang**) | 15 Des kode lama | **15 Des `uas-mandarin` (baseline UAS)** |
+> |---|---|---|---|
+> | Vektor tanpa filter | 16,93 ms | 6,70 ms | **7,59 ms** (p95 9,02) |
+> | Vektor + filter folder | 212,44 ms | 52,35 ms | **41,92 ms** (p95 50,76) |
+> | — `fetch_chunk_ids_for_folder` | 85,43 ms | 19,00 ms | **11,86 ms** |
+> | BM25 | 803,42 ms | 119,16 ms | **100,22 ms** (p95 121,75) |
+> | BM25 + filter folder | 698,26 ms | 84,56 ms | **83,21 ms** |
+> | `/api/status` (mock 2 s × 4) | 10,42 s | 8,32 s | **8,26 s** |
+> | Request lain saat `/api/status` jalan | 10,11 s | 8,03 s | **7,96 s** (idle 0,158 s) |
+>
+> Kesimpulan temuan tidak berubah: filter folder tetap ~5,5× lebih lambat daripada
+> tanpa filter, dan `/api/status` tetap memblokir request lain.
+> Test di `uas-mandarin`: **653 lulus, 2 gagal** (torch, lingkungan), coverage 76 %;
+> test JS `tests/test_locales.cjs` 4/4 lulus (Node v24.14.1). Security probe: hasil
+> identik dengan kode lama (semua celah S1, S2, S4, S5, C1 masih ada).
+> File hasil: `analysis/baseline_results_uas-mandarin.json`.
+
+**Hasil pengukuran 1 Desember (tidak dipakai lagi, lihat catatan di atas)**
+(`analysis/baseline_results.json`, Python 3.12, NumPy 2.5.5,
 50.000 chunk sintetis × 1024 dim, 30 ulangan setelah 1 warm-up):
 
 | Metrik | Mean | Median | p95 |
